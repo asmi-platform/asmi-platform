@@ -1,0 +1,355 @@
+/* ─────────────────────────────────────────
+   ProductsPage.module.css  —  mobile-first
+   Breakpoints:
+     sm  ≥ 480px
+     md  ≥ 768px
+     lg  ≥ 1024px
+───────────────────────────────────────── */
+
+/* ─── Page ─── */
+.page {
+	min-height: 100vh;
+	padding-top: 70px;
+	position: relative;
+	z-index: 1;
+}
+
+/* ─────────────────────────────────────────
+   HEADER
+───────────────────────────────────────── */
+.header {
+	padding: 40px 0 28px;
+	border-bottom: 1px solid var(--border);
+	position: relative;
+	overflow: hidden;
+}
+
+.headerGlow {
+	position: absolute;
+	top: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 400px;
+	height: 180px;
+	background: radial-gradient(
+		ellipse,
+		rgba(99, 102, 241, 0.08) 0%,
+		transparent 70%
+	);
+	pointer-events: none;
+}
+
+.breadcrumb {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 10px;
+	font-size: 13px;
+	color: var(--text-muted);
+}
+
+.breadcrumbLink {
+	color: var(--text-muted);
+	text-decoration: none;
+	transition: color 0.2s;
+}
+
+.breadcrumbLink:hover {
+	color: var(--text-secondary);
+}
+
+.breadcrumbCurrent {
+	color: var(--text-secondary);
+	font-size: 14px;
+}
+
+.title {
+	font-size: clamp(28px, 6vw, 52px);
+	font-family: Syne, sans-serif;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	margin-bottom: 6px;
+}
+
+.count {
+	color: var(--text-secondary);
+	font-size: 14px;
+}
+
+/* ─────────────────────────────────────────
+   MAIN CONTAINER
+───────────────────────────────────────── */
+.container {
+	padding: 24px 16px 48px;
+}
+
+/* ─────────────────────────────────────────
+   TOOLBAR
+───────────────────────────────────────── */
+.toolbar {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	margin-bottom: 32px;
+	width: 100%;
+}
+
+/* Search */
+.searchWrapper {
+	position: relative;
+	width: 100%;
+}
+
+.searchIcon {
+	position: absolute;
+	left: 18px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 20px;
+	height: 20px;
+	color: var(--accent);
+	opacity: 0.7;
+	pointer-events: none;
+	transition: all 0.2s ease;
+}
+
+.searchIcon:hover {
+	color: var(--accent);
+	opacity: 1;
+}
+
+.searchInput {
+	padding: 16px 20px 16px 52px !important;
+	border-radius: 16px;
+	width: 100%;
+	box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.03);
+	border: 1px solid var(--border);
+	font-size: 16px;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.searchInput:focus {
+	background: rgba(255, 255, 255, 0.05);
+	border-color: var(--accent);
+	box-shadow: 0 0 25px var(--accent-glow);
+}
+
+/* Filters */
+.filters {
+	display: flex;
+	gap: 10px;
+	overflow-x: auto;
+	padding: 4px 2px 14px;
+	margin: -4px -2px -14px;
+	scrollbar-width: none; /* Firefox */
+	-ms-overflow-style: none; /* IE/Edge */
+}
+
+.filters::-webkit-scrollbar {
+	display: none; /* Chrome/Safari */
+}
+
+.filterBtn {
+	padding: 10px 18px !important;
+	font-size: 14px !important;
+	border-radius: 12px !important;
+	white-space: nowrap;
+	flex-shrink: 0;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.filterBtnActive {
+	background: var(--gradient) !important;
+	border-color: transparent !important;
+	color: white !important;
+	box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+.filterBtnIdle {
+	background: rgba(255, 255, 255, 0.03) !important;
+	border: 1px solid var(--border) !important;
+	color: var(--text-secondary) !important;
+}
+
+.filterBtnIdle:hover {
+	background: rgba(255, 255, 255, 0.06) !important;
+	border-color: var(--accent);
+	color: var(--text-primary) !important;
+}
+
+/* ─────────────────────────────────────────
+   SKELETON
+───────────────────────────────────────── */
+.skeletonGrid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+	gap: 16px;
+}
+
+.skeletonCard {
+	height: 300px;
+	border-radius: 16px;
+}
+
+/* ─────────────────────────────────────────
+   EMPTY STATE
+───────────────────────────────────────── */
+.empty {
+	text-align: center;
+	padding: 60px 20px;
+}
+
+.emptyIcon {
+	font-size: 52px;
+	margin-bottom: 14px;
+}
+
+.emptyTitle {
+	font-size: 20px;
+	font-family: Syne, sans-serif;
+	font-weight: 700;
+	margin-bottom: 8px;
+}
+
+.emptySubtitle {
+	color: var(--text-secondary);
+	font-size: 14px;
+}
+
+/* ─────────────────────────────────────────
+   PAGINATION
+───────────────────────────────────────── */
+.pagination {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 40px;
+}
+
+.pageNavBtn {
+	opacity: 1;
+	transition: opacity 0.2s;
+}
+
+.pageNavBtn:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.pageNumBtn {
+	min-width: 40px;
+	justify-content: center;
+}
+
+/* ═════════════════════════════════════════
+   sm — 480px+
+═════════════════════════════════════════ */
+@media (min-width: 480px) {
+	.skeletonGrid {
+		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+		gap: 20px;
+	}
+
+	.skeletonCard {
+		height: 340px;
+	}
+
+	.emptyIcon {
+		font-size: 60px;
+	}
+
+	.emptyTitle {
+		font-size: 22px;
+	}
+}
+
+/* ═════════════════════════════════════════
+   md — 768px+
+═════════════════════════════════════════ */
+@media (min-width: 768px) {
+	.header {
+		padding: 60px 0 40px;
+	}
+
+	.headerGlow {
+		width: 600px;
+		height: 200px;
+	}
+
+	.breadcrumb {
+		margin-bottom: 8px;
+		font-size: 14px;
+	}
+
+	.count {
+		font-size: 15px;
+	}
+
+	.container {
+		padding: 40px 24px 80px;
+	}
+
+	/* Toolbar: search + filters side by side */
+	.toolbar {
+		flex-direction: row;
+		align-items: center;
+		gap: 20px;
+		margin-bottom: 40px;
+	}
+
+	.searchWrapper {
+		flex: 0 0 400px;
+	}
+
+	.filters {
+		flex: 1;
+		overflow-x: visible;
+		flex-wrap: wrap;
+		padding: 0;
+		margin: 0;
+		justify-content: flex-end;
+	}
+
+	.filterBtn {
+		padding: 12px 20px !important;
+		font-size: 15px !important;
+	}
+
+	.skeletonGrid {
+		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		gap: 24px;
+	}
+
+	.skeletonCard {
+		height: 380px;
+	}
+
+	.empty {
+		padding: 80px 20px;
+	}
+
+	.emptyIcon {
+		font-size: 64px;
+	}
+
+	.emptyTitle {
+		font-size: 24px;
+	}
+
+	.pagination {
+		gap: 8px;
+		margin-top: 48px;
+	}
+}
+
+/* ═════════════════════════════════════════
+   lg — 1024px+
+═════════════════════════════════════════ */
+@media (min-width: 1024px) {
+	.searchWrapper {
+		max-width: 480px;
+	}
+}
